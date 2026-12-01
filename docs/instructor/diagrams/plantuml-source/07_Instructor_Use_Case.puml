@@ -1,0 +1,126 @@
+@startuml 07_Instructor_Use_Case
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecaseFontSize 12
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam nodesep 18
+skinparam ranksep 70
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam rectangle {
+  BorderColor #1F3A5F
+}
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #B8A16A
+}
+
+title SDAMS - Instructor Module\nUse Case Diagram
+
+actor "User" as User
+actor "Instructor" as Ins
+actor "Student" as Stu
+actor "Facilities Officer" as FO
+
+User <|-- Ins
+
+rectangle "Self Defence Academy Management System (SDAMS)" {
+
+  usecase "Login" as UC_Login
+  usecase "Logout" as UC_Logout
+  usecase "View Dashboard" as UC_Dash
+
+  package "Manage Class Schedule" {
+    usecase "Add Class" as UC_Add
+    usecase "Repeat Class Weekly" as UC_Recur
+    usecase "Duplicate Class" as UC_Dup
+    usecase "Check Schedule\nConflict" as UC_Conflict
+    usecase "Warn Unresolved Problem\nin Classroom" as UC_RoomWarn
+    usecase "View Class Schedule" as UC_View
+    usecase "View Weekly\nCalendar" as UC_Cal
+    usecase "View Class Roster" as UC_Roster
+    usecase "Export Schedule" as UC_ExportSch
+    usecase "Search Classes" as UC_Search
+    usecase "Update Class" as UC_Update
+    usecase "Cancel Class" as UC_Cancel
+    usecase "Cancel Bookings and\nRefund Payments" as UC_Refund
+  }
+
+  package "Facility Problems" {
+    usecase "Report Facility Problem" as UC_Report
+    usecase "Check Unresolved Problem\nin Same Classroom" as UC_Similar
+    usecase "View Facility Problems" as UC_ViewIss
+    usecase "View Problem Details" as UC_IssDetail
+    usecase "Search Facility Problems" as UC_SearchIss
+    usecase "Update Facility Problem" as UC_UpdIss
+    usecase "Delete Facility Problem" as UC_DelIss
+  }
+
+  package "Instructor Rating" {
+    usecase "View Instructor Ratings" as UC_ViewRate
+    usecase "Search Ratings" as UC_SearchRate
+    usecase "View Rating Summary\nand Chart" as UC_Summary
+    usecase "Export Rating Report" as UC_ExportRate
+  }
+
+  package "Reports" {
+    usecase "View Class\nPerformance Report" as UC_Perf
+    usecase "Export Performance\nReport" as UC_ExportPerf
+  }
+
+  package "Related use cases of other roles" {
+    usecase "Book Class" as UC_Book
+    usecase "Rate Instructor" as UC_Rate
+    usecase "Update Problem Status" as UC_FOStatus
+  }
+}
+
+' ---------- primary actor ----------
+User -- UC_Login
+User -- UC_Logout
+Ins -- UC_Dash
+Ins -- UC_Add
+Ins -- UC_View
+Ins -- UC_Search
+Ins -- UC_Update
+Ins -- UC_Cancel
+Ins -- UC_Report
+Ins -- UC_ViewIss
+Ins -- UC_SearchIss
+Ins -- UC_UpdIss
+Ins -- UC_DelIss
+Ins -- UC_ViewRate
+Ins -- UC_SearchRate
+Ins -- UC_Perf
+
+' ---------- include (always happens) ----------
+UC_Add ..> UC_Conflict : <<include>>
+UC_Update ..> UC_Conflict : <<include>>
+UC_Cancel ..> UC_Refund : <<include>>
+UC_Report ..> UC_Similar : <<include>>
+UC_Update <.. UC_RoomWarn : <<extend>>
+
+' ---------- extend (optional) ----------
+UC_Add <.. UC_Recur : <<extend>>
+UC_Add <.. UC_Dup : <<extend>>
+UC_Add <.. UC_RoomWarn : <<extend>>
+UC_View <.. UC_Cal : <<extend>>
+UC_View <.. UC_Roster : <<extend>>
+UC_View <.. UC_ExportSch : <<extend>>
+UC_ViewIss <.. UC_IssDetail : <<extend>>
+UC_ViewRate <.. UC_Summary : <<extend>>
+UC_ViewRate <.. UC_ExportRate : <<extend>>
+UC_Perf <.. UC_ExportPerf : <<extend>>
+
+' ---------- other roles in the two workflows ----------
+UC_Book -- Stu
+UC_Rate -- Stu
+UC_Refund -- Stu
+UC_FOStatus -- FO
+
+@enduml

@@ -1,0 +1,173 @@
+@startuml 03_Instructor_Search_Report_Exception
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam class<<javax.swing>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<javax.swing.table>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<java.lang>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+hide empty members
+hide circle
+
+title SDAMS - Instructor Module\nClass Diagram 3 of 6: Search Criteria, Report Objects and Exceptions
+
+package "sdams.service" as service {
+  class ClassScheduleService
+  class FacilityProblemService
+  class InstructorRatingService
+  class InstructorReportService
+}
+
+package "sdams.service.criteria" as criteria {
+  interface "SearchCriteria<T>" as SearchCriteria <<interface>> {
+    --
+    +matches(item : T) : boolean
+  }
+  abstract class "DateRangeCriteria<T>" as DateRangeCriteria <<abstract>> {
+    #keyword : String
+    #fromDate : LocalDate
+    #toDate : LocalDate
+    --
+    +setKeyword(keyword : String) : void
+    +setDateRange(from : LocalDate, to : LocalDate) : void
+    +isValidRange() : boolean
+    #inRange(date : LocalDate) : boolean
+    #containsKeyword(text : String) : boolean
+    +DateRangeCriteria()
+  }
+  class ClassSearchCriteria {
+    -title : Discipline
+    -phase : SessionPhase
+    -classroom : Integer
+    --
+    +setTitle(title : Discipline) : void
+    +setPhase(phase : SessionPhase) : void
+    +setClassroom(classroom : Integer) : void
+    +matches(item : ClassSession) : boolean
+    +ClassSearchCriteria()
+  }
+  class ProblemSearchCriteria {
+    -status : ProblemStatus
+    -priority : Priority
+    -location : Integer
+    --
+    +setStatus(status : ProblemStatus) : void
+    +setPriority(priority : Priority) : void
+    +setLocation(location : Integer) : void
+    +matches(item : FacilityProblem) : boolean
+    +ProblemSearchCriteria()
+  }
+  class RatingSearchCriteria {
+    -classId : String
+    -minScore : int
+    -maxScore : int
+    --
+    +setClassId(classId : String) : void
+    +setScoreRange(min : int, max : int) : void
+    +isValidScoreRange() : boolean
+    +matches(item : Rating) : boolean
+    +RatingSearchCriteria()
+  }
+}
+
+package "sdams.model.report" as report {
+  class RatingSummary {
+    -totalRatings : int
+    -averageScore : double
+    -distribution : int[]
+    -averageByClass : Map<String, Double>
+    --
+    +RatingSummary(ratings : List<Rating>)
+    +getCount(score : int) : int
+    +getPercentage(score : int) : double
+    .. getters of all attributes not shown ..
+  }
+  class ClassPerformance {
+    -session : ClassSession
+    -ratingCount : int
+    -averageRating : double
+    --
+    +ClassPerformance(session : ClassSession, ratings : List<Rating>)
+    +getFillRate() : double
+    .. getters of all attributes not shown ..
+  }
+  class DashboardSummary {
+    -todaySessions : List<ClassSession>
+    -upcomingWeekCount : int
+    -openProblemCount : int
+    -averageRating : double
+    -ratingCount : int
+    -studentsThisMonth : int
+    --
+    +DashboardSummary(todaySessions : List<ClassSession>,\n    upcomingWeekCount : int, openProblemCount : int, averageRating : double,\n    ratingCount : int, studentsThisMonth : int)
+    .. getters of all attributes not shown ..
+  }
+}
+
+package "sdams.exception" as exception {
+  class Exception <<java.lang>>
+  class SdamsException {
+    --
+    +SdamsException(message : String)
+    +SdamsException(message : String, cause : Throwable)
+  }
+  class ValidationException {
+    -fieldName : String
+    --
+    +ValidationException(fieldName : String, message : String)
+    .. getters of all attributes not shown ..
+  }
+  class ScheduleConflictException {
+    -conflicts : List<ClassSession>
+    --
+    +ScheduleConflictException(conflicts : List<ClassSession>)
+    -{static} buildMessage(conflicts : List<ClassSession>) : String
+    .. getters of all attributes not shown ..
+  }
+  class ActionNotAllowedException {
+    --
+    +ActionNotAllowedException(message : String)
+  }
+  class RecordNotFoundException {
+    --
+    +RecordNotFoundException(id : String)
+  }
+}
+
+SearchCriteria <|.. DateRangeCriteria
+DateRangeCriteria <|-- ClassSearchCriteria : <<bind>> T -> ClassSession
+DateRangeCriteria <|-- ProblemSearchCriteria : <<bind>> T -> FacilityProblem
+DateRangeCriteria <|-- RatingSearchCriteria : <<bind>> T -> Rating
+ClassScheduleService ..> ClassSearchCriteria : <<use>>
+FacilityProblemService ..> ProblemSearchCriteria : <<use>>
+InstructorRatingService ..> RatingSearchCriteria : <<use>>
+InstructorRatingService ..> RatingSummary : <<create>>
+InstructorReportService ..> ClassPerformance : <<create>>
+InstructorReportService ..> DashboardSummary : <<create>>
+Exception <|-- SdamsException
+SdamsException <|-- ValidationException
+SdamsException <|-- ScheduleConflictException
+SdamsException <|-- ActionNotAllowedException
+SdamsException <|-- RecordNotFoundException
+service ..> exception : <<throws>>
+ClassPerformance -[hidden]down- Exception
+
+@enduml

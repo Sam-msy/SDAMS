@@ -1,0 +1,26 @@
+StaffID|Name|Password|Role|ContactNumber|Gender|Shift|DateHired|Specialization|YearofExperience
+A001|John Tan|Tan@001|Admin|01123456789|M|null|12/01/2026|null|null
+A002|Siti Aminah|Aminah@002|Admin|01234567812|F|null|03/03/2025|null|null
+A003|Kevin Lim|Lim@003|Admin|01398765432|M|null|15/07/2024|null|null
+I004|Daniel Wong|Wong@004|Instructor|01145678901|M|null|05/02/2023|Karate|8
+I005|Mei Ling Chong|Chong@005|Instructor|01287654321|F|null|20/06/2024|Taekwondo|15
+I006|Ahmad Faiz|Faiz@006|Instructor|01356781234|M|null|11/09/2022|Muay Thai|22
+I007|Haruka Sato|Sato@007|Instructor|01467893210|F|null|01/04/2025|Judo|9
+I008|Ravi Kumar|Kumar@008|Instructor|01578904561|M|null|18/10/2021|Karate|15
+I009|Nurul Huda|Huda@009|Instructor|01689012345|F|null|27/01/2026|Taekwondo|3
+I010|Jason Lee|Lee@010|Instructor|01790123456|M|null|09/08/2023|Muay Thai|19
+I011|Aisyah Rahman|Rahman@011|Instructor|01801234567|F|null|14/05/2022|Judo|10
+I012|Marcus Ng|Ng@012|Instructor|01912345678|M|null|22/11/2024|Karate|4
+I013|Priya Devi|Devi@013|Instructor|01123459876|F|null|30/03/2025|Muay Thai|9
+F014|Hafiz Ismail|Ismail@014|Facilities Officer|01234509876|M|Morning|07/07/2023|null|null
+F015|Grace Tan|Tan@015|Facilities Officer|01345612309|F|Noon|19/02/2024|null|null
+F016|Arjun Nair|Nair@016|Facilities Officer|01456723410|M|Morning|25/10/2022|null|null
+F017|Farah Aziz|Aziz@017|Facilities Officer|01567834521|F|Noon|08/06/2025|null|null
+F018|Brandon Teo|Teo@018|Facilities Officer|01678945632|M|Morning|13/12/2023|null|null
+F019|Liyana Yusof|Yusof@019|Facilities Officer|01789056743|F|Noon|02/09/2026|null|null
+T020|Wei Jie Ong|Ong@020|Attendance Officer|01890167854|M|Morning|16/04/2024|null|null
+T021|Kavitha Raj|Raj@021|Attendance Officer|01901278965|F|Noon|21/08/2022|null|null
+T022|Irfan Hakim|Hakim@022|Attendance Officer|01112389076|M|Morning|04/11/2025|null|null
+T023|Chloe Yap|Yap@023|Attendance Officer|01223490187|F|Noon|10/01/2023|null|null
+T024|Suresh Pillai|Pillai@024|Attendance Officer|01334501298|M|Morning|28/05/2026|null|null
+T025|Zarina Osman|Osman@025|Attendance Officer|01445612309|F|Noon|06/03/2024|null|null

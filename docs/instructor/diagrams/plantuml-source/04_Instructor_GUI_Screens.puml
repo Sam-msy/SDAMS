@@ -1,0 +1,310 @@
+@startuml 04_Instructor_GUI_Screens
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam class<<javax.swing>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<javax.swing.table>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<java.lang>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+hide empty members
+hide circle
+
+title SDAMS - Instructor Module\nClass Diagram 4 of 6: GUI Layer - Main Window and Screens (sdams.gui.instructor)
+
+class JFrame <<javax.swing>>
+class JPanel <<javax.swing>>
+
+package "sdams.gui.instructor" as gui {
+  class InstructorDashboardFrame {
+    +{static} HOME : String
+    +{static} SCHEDULE : String
+    +{static} PROBLEMS : String
+    +{static} RATINGS : String
+    +{static} PERFORMANCE : String
+    -instructor : Instructor
+    -cardLayout : CardLayout
+    -contentPanel : JPanel
+    -panels : Map<String, BasePanel>
+    -menuButtons : Map<String, JButton>
+    -lblUser : JLabel
+    --
+    +InstructorDashboardFrame(instructor : Instructor)
+    +showPanel(name : String) : void
+    -createScreens() : void
+    -buildHeader() : JPanel
+    -buildSidebar() : JPanel
+    -styleMenuButton(button : JButton, selected : boolean) : void
+    -logout() : void
+    -confirmExit() : void
+  }
+  abstract class BasePanel <<abstract>> {
+    #instructor : Instructor
+    #lblTitle : JLabel
+    -fieldComponents : Map<String, JComponent>
+    --
+    #BasePanel(title : String, instructor : Instructor)
+    +{abstract} refresh() : void
+    #showError(message : String) : void
+    #showWarning(message : String) : void
+    #showSuccess(message : String) : void
+    #confirm(message : String) : boolean
+    #handle(e : SdamsException) : void
+    #perform(action : UiAction) : void
+    #registerField(fieldName : String, component : JComponent) : void
+    #commitSpinner(spinner : JSpinner, fieldName : String, label : String) : void
+    #chooseExportFile(suggestedName : String) : Path
+    #owner() : Window
+    -focusField(fieldName : String) : void
+  }
+  interface "BasePanel.UiAction" as UiAction <<interface>> {
+    --
+    +run() : void
+  }
+  class InstructorHomePanel {
+    -reportService : InstructorReportService
+    -navigator : Consumer<String>
+    -todayModel : ClassSessionTableModel
+    -lblGreeting : JLabel
+    -lblTodayCount : JLabel
+    -lblWeekCount : JLabel
+    -lblOpenProblems : JLabel
+    -lblAverageRating : JLabel
+    -lblStudents : JLabel
+    -lblTodayEmpty : JLabel
+    -tblToday : JTable
+    --
+    +InstructorHomePanel(instructor : Instructor,\n    reportService : InstructorReportService, navigator : Consumer<String>)
+    +refresh() : void
+    -statCard(value : JLabel, caption : String, target : String) : JPanel
+    -{static} statLabel() : JLabel
+    -{static} greeting() : String
+  }
+  class ClassSchedulePanel {
+    -{static} LIST_VIEW : String
+    -{static} CALENDAR_VIEW : String
+    -service : ClassScheduleService
+    -reportService : InstructorReportService
+    -tableModel : ClassSessionTableModel
+    -calendar : WeeklyCalendarPanel
+    -tblClasses : JTable
+    -viewLayout : CardLayout
+    -viewCards : JPanel
+    -lblWeek : JLabel
+    -lblResultCount : JLabel
+    -showingCalendar : boolean
+    -txtSearch : JTextField
+    -cmbFilterPhase : JComboBox<SessionPhase>
+    -btnToggleView : JButton
+    -cmbTitle : JComboBox<Discipline>
+    -spnDate : JSpinner
+    -spnTime : JSpinner
+    -lblEndTime : JLabel
+    -spnClassroom : JSpinner
+    -spnCapacity : JSpinner
+    -txtPrice : JTextField
+    -lblFormHint : JLabel
+    -btnAdd : JButton
+    -btnUpdate : JButton
+    -btnCancelClass : JButton
+    -btnClear : JButton
+    -btnDuplicate : JButton
+    -btnRecurring : JButton
+    -btnViewRoster : JButton
+    -btnExport : JButton
+    -selected : ClassSession
+    --
+    +ClassSchedulePanel(instructor : Instructor, service : ClassScheduleService,\n    reportService : InstructorReportService)
+    +refresh() : void
+    -onAdd() : void
+    -onUpdate() : void
+    -onCancelClass() : void
+    -onClear() : void
+    -onSearch() : void
+    -onResetSearch() : void
+    -onDuplicate() : void
+    -onRecurring() : void
+    -onViewRoster() : void
+    -onExport() : void
+    -toggleCalendarView() : void
+    -fillForm(session : ClassSession) : void
+    -readForm(id : String) : ClassSession
+    -updateEndTime() : void
+    -reloadTable(selectId : String) : void
+    -reselect(classId : String) : boolean
+    -loadCalendar() : void
+    -onRowSelected() : void
+    -onCalendarClick(session : ClassSession) : void
+    -updateButtons() : void
+    -requireSelection() : boolean
+    -confirmClassroomProblems(classroom : int) : boolean
+    -dateSpinner() : JSpinner
+    -setUpTable() : void
+    -setUpInputs() : void
+    -wireActions() : void
+    -buildSearchBar() : JPanel
+    -buildCalendarView() : JPanel
+    -buildForm() : JPanel
+    -{static} addField(grid : JPanel, c : GridBagConstraints, row : int,\n    column : int, label : String, field : JComponent) : void
+  }
+  class FacilityProblemPanel {
+    -service : FacilityProblemService
+    -tableModel : FacilityProblemTableModel
+    -tblProblems : JTable
+    -lblResultCount : JLabel
+    -txtSearch : JTextField
+    -cmbFilterStatus : JComboBox<ProblemStatus>
+    -cmbFilterPriority : JComboBox<Priority>
+    -spnLocation : JSpinner
+    -cmbPriority : JComboBox<Priority>
+    -txaDescription : JTextArea
+    -lblFormHint : JLabel
+    -btnReport : JButton
+    -btnUpdate : JButton
+    -btnDelete : JButton
+    -btnClear : JButton
+    -btnViewDetail : JButton
+    -selected : FacilityProblem
+    --
+    +FacilityProblemPanel(instructor : Instructor,\n    service : FacilityProblemService)
+    +refresh() : void
+    -onReport() : void
+    -onUpdate() : void
+    -onDelete() : void
+    -onClear() : void
+    -onSearch() : void
+    -onResetSearch() : void
+    -onViewDetail() : void
+    -fillForm(problem : FacilityProblem) : void
+    -readForm(id : String) : FacilityProblem
+    -reloadTable(selectId : String) : void
+    -reselect(problemId : String) : boolean
+    -onRowSelected() : void
+    -updateButtons() : void
+    -setFormEditable(editable : boolean) : void
+    -requireSelection() : boolean
+    -{static} shorten(text : String) : String
+    -setUpTable() : void
+    -setUpInputs() : void
+    -buildSearchBar() : JPanel
+    -buildForm() : JPanel
+  }
+  class RatingPanel {
+    -{static} LOW_RATING_THRESHOLD : double
+    -{static} PERIODS : String[]
+    -service : InstructorRatingService
+    -reportService : InstructorReportService
+    -tableModel : RatingTableModel
+    -chart : RatingDistributionChart
+    -tblRatings : JTable
+    -cmbClass : JComboBox<ClassSession>
+    -cmbPeriod : JComboBox<String>
+    -spnMinScore : JSpinner
+    -spnMaxScore : JSpinner
+    -lblAverage : JLabel
+    -lblTotal : JLabel
+    -lblInsights : JLabel
+    --
+    +RatingPanel(instructor : Instructor, service : InstructorRatingService,\n    reportService : InstructorReportService)
+    +refresh() : void
+    -onSearch() : void
+    -onResetSearch() : void
+    -onExport() : void
+    -updateSummary(summary : RatingSummary) : void
+    -updateInsights() : void
+    -buildCriteria() : RatingSearchCriteria
+    -setUpTable() : void
+    -buildSummary() : JPanel
+    -buildFilterBar() : JPanel
+  }
+  class ClassPerformancePanel {
+    -reportService : InstructorReportService
+    -tableModel : ClassPerformanceTableModel
+    -tblPerformance : JTable
+    -spnFrom : JSpinner
+    -spnTo : JSpinner
+    -lblTotals : JLabel
+    --
+    +ClassPerformancePanel(instructor : Instructor,\n    reportService : InstructorReportService)
+    +refresh() : void
+    -onGenerate() : void
+    -onExport() : void
+    -updateTotals(rows : List<ClassPerformance>) : void
+    -from() : LocalDate
+    -to() : LocalDate
+    -setUpTable() : void
+  }
+  class WeeklyCalendarPanel {
+    -{static} TIME_COLUMN : int
+    -{static} HEADER_HEIGHT : int
+    -{static} DAY_HEADER_HEIGHT : int
+    -{static} HOUR_HEIGHT : int
+    -{static} FIRST_HOUR : int
+    -{static} LAST_HOUR : int
+    -{static} DAY_FORMAT : DateTimeFormatter
+    -weekStart : LocalDate
+    -sessions : Map<LocalDate, List<ClassSession>>
+    -boxes : List<SessionBox>
+    -sessionClickListener : Consumer<ClassSession>
+    -dayWidth : int
+    --
+    +WeeklyCalendarPanel()
+    +setWeek(weekStart : LocalDate, sessions : Map<LocalDate, List<ClassSession>>) : void
+    +nextWeek() : void
+    +previousWeek() : void
+    +createDayHeader() : JComponent
+    #paintComponent(g : Graphics) : void
+    +scrollToFirstSession() : void
+    +setSessionClickListener(listener : Consumer<ClassSession>) : void
+    -drawSession(g2 : Graphics2D, session : ClassSession, x : int, y : int) : void
+    -sessionAt(x : int, y : int) : ClassSession
+    -{static} yOf(time : LocalTime) : int
+    -{static} colourOf(phase : SessionPhase) : Color
+    -{static} drawCentered(g2 : Graphics2D, text : String, x : int, width : int,\n    baseline : int) : void
+    -{static} fit(metrics : FontMetrics, text : String, width : int) : String
+    .. getters of all attributes not shown ..
+  }
+  class RatingDistributionChart {
+    -{static} LABEL_WIDTH : int
+    -{static} VALUE_WIDTH : int
+    -summary : RatingSummary
+    --
+    +RatingDistributionChart()
+    +setSummary(summary : RatingSummary) : void
+    #paintComponent(g : Graphics) : void
+    -{static} colourOf(score : int) : Color
+  }
+}
+
+JFrame <|-- InstructorDashboardFrame
+JPanel <|-- BasePanel
+JPanel <|-- WeeklyCalendarPanel
+JPanel <|-- RatingDistributionChart
+BasePanel +-- UiAction
+BasePanel <|-- InstructorHomePanel
+BasePanel <|-- ClassSchedulePanel
+BasePanel <|-- FacilityProblemPanel
+BasePanel <|-- RatingPanel
+BasePanel <|-- ClassPerformancePanel
+InstructorDashboardFrame "1" *-- "5" BasePanel : contains >
+ClassSchedulePanel "1" *-- "1" WeeklyCalendarPanel
+RatingPanel "1" *-- "1" RatingDistributionChart
+
+@enduml

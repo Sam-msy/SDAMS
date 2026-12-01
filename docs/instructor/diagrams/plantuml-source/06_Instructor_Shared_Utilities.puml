@@ -1,0 +1,144 @@
+@startuml 06_Instructor_Shared_Utilities
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam class<<javax.swing>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<javax.swing.table>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<java.lang>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+hide empty members
+hide circle
+
+title SDAMS - Instructor Module\nClass Diagram 6 of 6: Shared Utility Classes (proposed for the common framework)
+
+package "sdams.util" as util {
+  class Constants {
+    +{static} APP_NAME : String
+    +{static} APP_SHORT_NAME : String
+    +{static} DATA_DIR : String
+    +{static} STAFF_FILE : String
+    +{static} STUDENT_FILE : String
+    +{static} SCHEDULE_FILE : String
+    +{static} BOOKING_FILE : String
+    +{static} PAYMENT_FILE : String
+    +{static} RATING_FILE : String
+    +{static} PROBLEM_FILE : String
+    --
+    -Constants()
+  }
+  class DataFormat {
+    +{static} DELIMITER : String
+    +{static} NULL : String
+    --
+    -DataFormat()
+    +{static} join(values : Object[]) : String
+    +{static} clean(value : Object) : String
+    +{static} split(line : String) : String[]
+    +{static} requireFields(fields : String[], minimum : int) : void
+    +{static} nullable(text : String) : String
+    +{static} parseEnum(type : Class<E>, text : String) : E
+    +{static} formatMoney(amount : double) : String
+    +{static} formatPrice(amount : double) : String
+  }
+  class DateUtil {
+    +{static} DATE_PATTERN : String
+    +{static} DATE : DateTimeFormatter
+    +{static} TIME : DateTimeFormatter
+    +{static} DISPLAY_DATE : DateTimeFormatter
+    +{static} SHORT_DATE : DateTimeFormatter
+    --
+    -DateUtil()
+    +{static} parseDate(text : String) : LocalDate
+    +{static} parseTime(text : String) : LocalTime
+    +{static} format(date : LocalDate) : String
+    +{static} format(time : LocalTime) : String
+    +{static} startOfWeek(date : LocalDate) : LocalDate
+    +{static} toDate(date : LocalDate) : Date
+    +{static} toDate(time : LocalTime) : Date
+    +{static} toLocalDate(date : Date) : LocalDate
+    +{static} toLocalTime(date : Date) : LocalTime
+    +{static} formatDays(days : Long) : String
+  }
+  class Validator {
+    +{static} CONTACT : Pattern
+    -{static} MONEY : Pattern
+    --
+    -Validator()
+    +{static} requireText(field : String, label : String, value : String,\n    maxLength : int) : String
+    +{static} requireMinLength(field : String, label : String, text : String,\n    minLength : int) : String
+    +{static} requireRange(field : String, label : String, value : int,\n    min : int, max : int) : int
+    +{static} parseMoney(field : String, label : String, text : String,\n    min : double, max : double) : double
+    +{static} requireSelection(field : String, label : String, value : T) : T
+  }
+}
+
+package "sdams.gui.common" as common {
+  class Theme {
+    +{static} PRIMARY : Color
+    +{static} PRIMARY_LIGHT : Color
+    +{static} ACCENT : Color
+    +{static} BACKGROUND : Color
+    +{static} SURFACE : Color
+    +{static} TEXT : Color
+    +{static} MUTED : Color
+    +{static} BORDER : Color
+    +{static} SUCCESS : Color
+    +{static} WARNING : Color
+    +{static} WARNING_FILL : Color
+    +{static} INFO : Color
+    +{static} SELECTION : Color
+    +{static} HEADER_ROW : Color
+    +{static} DISABLED : Color
+    +{static} FONT_FAMILY : String
+    +{static} BODY : Font
+    +{static} BODY_BOLD : Font
+    +{static} SMALL : Font
+    +{static} HEADING : Font
+    +{static} TITLE : Font
+    +{static} STAT : Font
+    +{static} WINDOW_WIDTH : int
+    +{static} WINDOW_HEIGHT : int
+    --
+    -Theme()
+    +{static} applyDefaults() : void
+    +{static} primaryButton(text : String) : JButton
+    +{static} secondaryButton(text : String) : JButton
+    +{static} dangerButton(text : String) : JButton
+    -{static} button(text : String, background : Color, foreground : Color,\n    border : Color) : JButton
+    +{static} styleTable(table : JTable) : void
+    +{static} setColumnWidths(table : JTable, widths : int[]) : void
+    +{static} numberRenderer(format : String, ifEmpty : String) : DefaultTableCellRenderer
+    -{static} paddedRenderer() : DefaultTableCellRenderer
+    +{static} allOptionRenderer(allText : String) : ListCellRenderer<Object>
+    +{static} card() : JPanel
+    +{static} cardBorder(padding : int) : Border
+    +{static} heading(text : String) : JLabel
+    +{static} hint(text : String) : JLabel
+    +{static} transparent(component : T) : T
+    -{static} pickFontFamily() : String
+  }
+}
+
+Constants -[hidden]right- DataFormat
+DataFormat -[hidden]right- DateUtil
+Validator ..> DataFormat : <<use>>
+
+@enduml

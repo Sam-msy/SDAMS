@@ -1,0 +1,18 @@
+EquipmentID|Name|Category|Quantity|Condition|LastOrderDate|Vendor
+EquipmentID|Name|Category|Quantity|Condition|LastOrderDate|Vendor
+EQ001|Karate Gi|Karate|120|good|12/12/2025|Tokaido
+EQ002|Karate Belt|Karate|150|good|20/08/2026|Shureido
+EQ003|Focus Mitts|Karate|60|bad|18/11/2025|Adidas
+EQ004|Kick Pad|Karate|50|good|15/09/2026|Tokaido
+EQ005|Dobok|Taekwondo|110|good|05/07/2026|Mooto
+EQ006|Head Guard|Taekwondo|80|bad|25/10/2025|Adidas
+EQ007|Body Protector|Taekwondo|75|good|10/10/2026|Daedo
+EQ008|Kick Target|Taekwondo|55|good|28/06/2026|Mooto
+EQ009|Boxing Gloves|Muay Thai|130|bad|12/09/2025|Fairtex
+EQ010|Shin Guard|Muay Thai|90|good|15/08/2026|Twins
+EQ011|Thai Pads|Muay Thai|60|good|22/10/2026|Fairtex
+EQ012|Hand Wraps|Muay Thai|150|good|08/09/2026|Yokkao
+EQ013|Judogi|Judo|115|good|18/07/2026|Mizuno
+EQ014|Judo Belt|Judo|140|good|03/09/2026|Fuji
+EQ015|Tatami Mat|Judo|100|bad|30/11/2025|Fuji
+EQ016|Throwing Dummy|Judo|50|good|25/10/2026|Century

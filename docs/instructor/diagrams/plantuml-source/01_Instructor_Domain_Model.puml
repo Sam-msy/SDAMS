@@ -1,0 +1,352 @@
+@startuml 01_Instructor_Domain_Model
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam class<<javax.swing>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<javax.swing.table>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<java.lang>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+hide empty members
+hide circle
+
+title SDAMS - Instructor Module\nClass Diagram 1 of 6: Domain Model
+
+package "sdams.model" as model {
+  interface FileStorable <<interface>> {
+    +{static} NEW_ID : String
+    --
+    +getId() : String
+    +toFileLine() : String
+  }
+  interface Searchable <<interface>> {
+    --
+    +matches(keyword : String) : boolean
+    +{static} containsAny(keyword : String, texts : Object[]) : boolean
+  }
+  interface "Comparable<ClassSession>" as Comparable <<interface>> {
+    --
+    +compareTo(other : ClassSession) : int
+  }
+  abstract class User <<abstract>> {
+    -id : String
+    -name : String
+    -password : String
+    -contactNumber : String
+    -gender : Gender
+    --
+    #User(id : String, name : String, password : String, contactNumber : String,\n    gender : Gender)
+    +getId() : String
+    +setName(name : String) : void
+    +setContactNumber(contactNumber : String) : void
+    +checkPassword(typedPassword : String) : boolean
+    +{abstract} openDashboard() : void
+    +matches(keyword : String) : boolean
+    +equals(other : Object) : boolean
+    +hashCode() : int
+    +toString() : String
+    .. getters of all attributes not shown ..
+  }
+  abstract class Staff <<abstract>> {
+    -role : Role
+    -shift : String
+    -dateHired : LocalDate
+    --
+    #Staff(id : String, name : String, password : String, role : Role,\n    contactNumber : String, gender : Gender, shift : String,\n    dateHired : LocalDate)
+    #getSpecializationField() : Object
+    #getExperienceField() : Object
+    +toFileLine() : String
+    .. getters of all attributes not shown ..
+  }
+  class Instructor {
+    -specialization : Discipline
+    -yearsOfExperience : int
+    --
+    +Instructor(id : String, name : String, password : String,\n    contactNumber : String, gender : Gender, dateHired : LocalDate,\n    specialization : Discipline, yearsOfExperience : int)
+    +canTeach(discipline : Discipline) : boolean
+    #getSpecializationField() : Object
+    #getExperienceField() : Object
+    +openDashboard() : void
+    .. getters of all attributes not shown ..
+  }
+  class Student <<placeholder>> {
+    -enrollmentDate : LocalDate
+    -emergencyContact : String
+    -dateOfBirth : LocalDate
+    --
+    +Student(id : String, name : String, password : String,\n    contactNumber : String, enrollmentDate : LocalDate,\n    emergencyContact : String, dateOfBirth : LocalDate, gender : Gender)
+    +toFileLine() : String
+    +openDashboard() : void
+    .. getters of all attributes not shown ..
+  }
+  class ClassSession {
+    +{static} DURATION_MINUTES : int
+    -{static} ORDER : Comparator<ClassSession>
+    -classId : String
+    -title : Discipline
+    -instructorId : String
+    -date : LocalDate
+    -time : LocalTime
+    -price : double
+    -capacity : int
+    -bookedSeat : int
+    -classroomNumber : int
+    -status : ClassStatus
+    --
+    +ClassSession(classId : String, title : Discipline, instructorId : String,\n    date : LocalDate, time : LocalTime, price : double, capacity : int,\n    classroomNumber : int)
+    +ClassSession(classId : String, title : Discipline, instructorId : String,\n    date : LocalDate, time : LocalTime, price : double, capacity : int,\n    bookedSeat : int, classroomNumber : int, status : ClassStatus)
+    +getId() : String
+    +setBookedSeat(bookedSeat : int) : void
+    +assignId(newId : String) : void
+    +getEndTime() : LocalTime
+    +getStartDateTime() : LocalDateTime
+    +getEndDateTime() : LocalDateTime
+    +getTimeRange() : String
+    +getAvailableSeats() : int
+    +getPhase() : SessionPhase
+    +isEditable() : boolean
+    +overlapsWith(other : ClassSession) : boolean
+    +cancel() : void
+    +copyForDate(newId : String, newDate : LocalDate) : ClassSession
+    +toFileLine() : String
+    +matches(keyword : String) : boolean
+    +compareTo(other : ClassSession) : int
+    +equals(other : Object) : boolean
+    +hashCode() : int
+    +toString() : String
+    .. getters of all attributes not shown ..
+  }
+  class FacilityProblem {
+    -problemId : String
+    -description : String
+    -reportedBy : String
+    -status : ProblemStatus
+    -recordedDate : LocalDate
+    -updateDate : LocalDate
+    -priority : Priority
+    -location : int
+    --
+    +FacilityProblem(problemId : String, description : String,\n    reportedBy : String, status : ProblemStatus, recordedDate : LocalDate,\n    updateDate : LocalDate, priority : Priority, location : int)
+    +FacilityProblem(problemId : String, description : String,\n    reportedBy : String, priority : Priority, location : int)
+    +getId() : String
+    +assignId(newId : String) : void
+    +isOpen() : boolean
+    +isEditableBy(instructorId : String) : boolean
+    +updateDetails(description : String, priority : Priority, location : int) : void
+    +getAgeInDays() : long
+    +getDaysToResolve() : Long
+    +toFileLine() : String
+    +matches(keyword : String) : boolean
+    +equals(other : Object) : boolean
+    +hashCode() : int
+    +toString() : String
+    .. getters of all attributes not shown ..
+  }
+  class Rating <<placeholder>> {
+    -ratingId : String
+    -studentId : String
+    -instructorId : String
+    -classId : String
+    -score : int
+    -comment : String
+    -ratingDate : LocalDate
+    --
+    +Rating(ratingId : String, studentId : String, instructorId : String,\n    classId : String, score : int, comment : String, ratingDate : LocalDate)
+    +getId() : String
+    +toFileLine() : String
+    .. getters of all attributes not shown ..
+  }
+  class Booking <<placeholder>> {
+    -bookingId : String
+    -studentId : String
+    -classId : String
+    -bookingDate : LocalDate
+    -status : BookingStatus
+    -paymentId : String
+    --
+    +Booking(bookingId : String, studentId : String, classId : String,\n    bookingDate : LocalDate, status : BookingStatus, paymentId : String)
+    +getId() : String
+    +isActive() : boolean
+    +cancel() : void
+    +toFileLine() : String
+    .. getters of all attributes not shown ..
+  }
+  class Payment <<placeholder>> {
+    -paymentId : String
+    -studentId : String
+    -classId : String
+    -bookingId : String
+    -amount : double
+    -billingDate : LocalDate
+    -paymentDate : LocalDate
+    -status : PaymentStatus
+    -paymentMethod : String
+    --
+    +Payment(paymentId : String, studentId : String, classId : String,\n    bookingId : String, amount : double, billingDate : LocalDate,\n    paymentDate : LocalDate, status : PaymentStatus, paymentMethod : String)
+    +getId() : String
+    +refund() : boolean
+    +toFileLine() : String
+    .. getters of all attributes not shown ..
+  }
+}
+
+package "sdams.model.enums" as enums {
+  interface FileValue <<interface>> {
+    --
+    +getFileValue() : String
+    +getDisplayName() : String
+  }
+  enum Role <<enumeration>> {
+    ADMIN
+    INSTRUCTOR
+    FACILITIES_OFFICER
+    ATTENDANCE_OFFICER
+    MANAGER
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+  enum Gender <<enumeration>> {
+    MALE
+    FEMALE
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+  enum Discipline <<enumeration>> {
+    KARATE
+    TAEKWONDO
+    MUAY_THAI
+    JUDO
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+  enum ClassStatus <<enumeration>> {
+    ACTIVE
+    CANCELLED
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+  enum SessionPhase <<enumeration>> {
+    UPCOMING
+    ONGOING
+    COMPLETED
+    CANCELLED
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+  enum ProblemStatus <<enumeration>> {
+    OPEN
+    IN_PROGRESS
+    RESOLVED
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+  enum Priority <<enumeration>> {
+    LOW
+    MEDIUM
+    HIGH
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+  enum BookingStatus <<enumeration>> {
+    BOOKED
+    RESCHEDULED
+    CANCELLED
+    COMPLETED
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+  enum PaymentStatus <<enumeration>> {
+    PAID
+    PENDING
+    REFUNDED
+    --
+    -fileValue : String
+    -displayName : String
+    +getFileValue() : String
+    +getDisplayName() : String
+    +toString() : String
+  }
+}
+
+FileStorable <|.. User
+Searchable <|.. User
+FileStorable <|.. ClassSession
+Searchable <|.. ClassSession
+Comparable <|.. ClassSession
+FileStorable <|.. FacilityProblem
+Searchable <|.. FacilityProblem
+FileStorable <|.. Rating
+FileStorable <|.. Booking
+FileStorable <|.. Payment
+User <|-- Staff
+Staff <|-- Instructor
+User <|-- Student
+
+Instructor "1" -- "0..*" ClassSession : teaches >
+Instructor "1" -- "0..*" FacilityProblem : reports >
+Instructor "1" -- "0..*" Rating : receives >
+ClassSession "1" -- "0..*" Booking : has >
+ClassSession "1" -- "0..*" Rating : rated in >
+Student "1" -- "0..*" Booking : makes >
+Booking "1" -- "0..1" Payment : paid by >
+
+model .down.> enums : <<use>>
+FileValue <|.. Role
+FileValue <|.. Gender
+FileValue <|.. Discipline
+FileValue <|.. ClassStatus
+FileValue <|.. ProblemStatus
+FileValue <|.. Priority
+FileValue <|.. BookingStatus
+FileValue <|.. PaymentStatus
+
+@enduml

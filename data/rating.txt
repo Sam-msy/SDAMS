@@ -1,0 +1,34 @@
+RatingID|StudentID|InstructorID|ClassID|Rating|Comment|RatingDate
+RT001|S002|I006|CL011|5|Great class, very fun|08/03/2026
+RT002|S003|I007|CL016|4|Good lesson, learned a lot|15/03/2026
+RT003|S007|I010|CL012|5|Instructor was very helpful|26/04/2026
+RT004|S011|I013|CL013|4|Nice class but a bit tiring|01/06/2026
+RT005|S013|I004|CL004|2|The class was too rushed|14/06/2026
+RT006|S019|I010|CL015|4|Good workout, will join again|10/08/2026
+RT007|S020|I007|CL020|1|Class started very late|16/08/2026
+RT008|S015|I004|CL021|5|Learned a lot today|06/09/2026
+RT009|S023|I004|CL021|3|Good class but a bit crowded|07/09/2026
+RT010|S019|I004|CL021|5|Good pace for beginners|07/09/2026
+RT011|S001|I004|CL022|4|Very motivating instructor|21/09/2026
+RT012|S002|I004|CL022|4|Will join again|20/09/2026
+RT013|S011|I004|CL022|5|Learned a lot today|19/09/2026
+RT014|S009|I004|CL022|5|Will join again|19/09/2026
+RT015|S008|I004|CL022|4|Will join again|20/09/2026
+RT016|S004|I004|CL022|3|Good class but a bit crowded|20/09/2026
+RT017|S012|I004|CL022|5|Very motivating instructor|21/09/2026
+RT018|S023|I004|CL023|5|Learned a lot today|03/10/2026
+RT019|S022|I004|CL023|4|Very motivating instructor|05/10/2026
+RT020|S007|I004|CL023|5|Sensei explains every move clearly|03/10/2026
+RT021|S017|I004|CL023|4|Sensei explains every move clearly|05/10/2026
+RT022|S024|I004|CL023|5|Sensei explains every move clearly|04/10/2026
+RT023|S020|I004|CL024|2|The class was too rushed|17/10/2026
+RT024|S008|I004|CL024|3|The class was too rushed|17/10/2026
+RT025|S004|I004|CL025|5|Good pace for beginners|01/11/2026
+RT026|S024|I004|CL025|5|Learned a lot today|02/11/2026
+RT027|S007|I004|CL025|4|Sensei explains every move clearly|01/11/2026
+RT028|S016|I004|CL025|3|Nice class but a bit tiring|31/10/2026
+RT029|S006|I004|CL025|4|Will join again|01/11/2026
+RT030|S020|I004|CL026|5|Great class, very fun|09/11/2026
+RT031|S018|I004|CL026|5|Very motivating instructor|07/11/2026
+RT032|S001|I004|CL026|3|Good class but a bit crowded|08/11/2026
+RT033|S016|I004|CL026|4|Great class, very fun|08/11/2026

@@ -1,0 +1,228 @@
+@startuml 02_Instructor_Service_Repository
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam class<<javax.swing>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<javax.swing.table>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<java.lang>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+hide empty members
+hide circle
+
+title SDAMS - Instructor Module\nClass Diagram 2 of 6: Service and Repository Layer
+
+package "sdams.service" as service {
+  interface ClassCancellationListener <<interface>> {
+    --
+    +onClassCancelled(classId : String) : int
+  }
+  class BookingService <<placeholder>> {
+    -bookingRepo : BookingRepository
+    -paymentRepo : PaymentRepository
+    --
+    +BookingService(bookingRepo : BookingRepository,\n    paymentRepo : PaymentRepository)
+    +onClassCancelled(classId : String) : int
+  }
+  class ClassScheduleService {
+    +{static} EARLIEST_START : LocalTime
+    +{static} LATEST_START : LocalTime
+    +{static} MIN_CAPACITY : int
+    +{static} MAX_CAPACITY : int
+    +{static} MIN_PRICE : double
+    +{static} MAX_PRICE : double
+    +{static} MIN_CLASSROOM : int
+    +{static} MAX_CLASSROOM : int
+    +{static} MAX_DAYS_AHEAD : int
+    +{static} MIN_RECURRING_WEEKS : int
+    +{static} MAX_RECURRING_WEEKS : int
+    -classRepo : ClassSessionRepository
+    -bookingRepo : BookingRepository
+    -studentRepo : StudentRepository
+    -problemRepo : FacilityProblemRepository
+    -cancellationListener : ClassCancellationListener
+    --
+    +ClassScheduleService(classRepo : ClassSessionRepository,\n    bookingRepo : BookingRepository, studentRepo : StudentRepository,\n    problemRepo : FacilityProblemRepository)
+    +setCancellationListener(listener : ClassCancellationListener) : void
+    +createSession(instructor : Instructor, session : ClassSession) : ClassSession
+    +createRecurringSessions(instructor : Instructor, template : ClassSession,\n    weeks : int) : List<ClassSession>
+    +duplicateSession(instructor : Instructor, classId : String,\n    newDate : LocalDate) : ClassSession
+    +updateSession(instructor : Instructor, session : ClassSession) : void
+    -checkChange(instructor : Instructor, session : ClassSession) : ClassSession
+    +cancelSession(instructor : Instructor, classId : String) : int
+    +getSessions(instructorId : String) : List<ClassSession>
+    +search(instructorId : String, keyword : String) : List<ClassSession>
+    +search(instructorId : String, criteria : ClassSearchCriteria) : List<ClassSession>
+    +getWeekSchedule(instructorId : String, weekStart : LocalDate) : Map<LocalDate, List<ClassSession>>
+    +getActiveBookings(classId : String) : List<Booking>
+    +getRoster(classId : String) : List<Student>
+    +findConflicts(session : ClassSession) : List<ClassSession>
+    +getOpenProblemsInClassroom(classroom : int) : List<FacilityProblem>
+    +checkSession(instructor : Instructor, session : ClassSession) : void
+    -validate(instructor : Instructor, session : ClassSession) : void
+    -requireNoConflicts(session : ClassSession) : void
+    -findOwned(instructor : Instructor, classId : String) : ClassSession
+  }
+  class FacilityProblemService {
+    +{static} DESCRIPTION_MIN_LENGTH : int
+    +{static} DESCRIPTION_MAX_LENGTH : int
+    -problemRepo : FacilityProblemRepository
+    --
+    +FacilityProblemService(problemRepo : FacilityProblemRepository)
+    +reportProblem(instructor : Instructor, problem : FacilityProblem) : FacilityProblem
+    +updateProblem(instructor : Instructor, problem : FacilityProblem) : void
+    +deleteProblem(instructor : Instructor, problemId : String) : void
+    +getMyProblems(instructorId : String) : List<FacilityProblem>
+    +search(instructorId : String, keyword : String) : List<FacilityProblem>
+    +search(instructorId : String, criteria : ProblemSearchCriteria) : List<FacilityProblem>
+    +findOpenProblemsAt(classroom : int) : List<FacilityProblem>
+    +countOpenProblems(instructorId : String) : int
+    +findById(problemId : String) : Optional<FacilityProblem>
+    -findEditable(instructor : Instructor, problemId : String) : FacilityProblem
+    -validate(problem : FacilityProblem) : void
+  }
+  class InstructorRatingService {
+    -{static} NEWEST_FIRST : Comparator<Rating>
+    -ratingRepo : RatingRepository
+    -classRepo : ClassSessionRepository
+    --
+    +InstructorRatingService(ratingRepo : RatingRepository,\n    classRepo : ClassSessionRepository)
+    +getRatings(instructorId : String) : List<Rating>
+    +search(instructorId : String, criteria : RatingSearchCriteria) : List<Rating>
+    +getSummary(instructorId : String) : RatingSummary
+    +getSummary(instructorId : String, criteria : RatingSearchCriteria) : RatingSummary
+    +getMonthlyAverages(instructorId : String, year : int) : Map<YearMonth, Double>
+    +getLowRatedSessions(instructorId : String, threshold : double) : List<ClassSession>
+    +getRatedSessions(instructorId : String) : List<ClassSession>
+    -classesById() : Map<String, ClassSession>
+  }
+  class InstructorReportService {
+    -{static} LINE : String
+    -classService : ClassScheduleService
+    -ratingService : InstructorRatingService
+    -problemService : FacilityProblemService
+    --
+    +InstructorReportService(classService : ClassScheduleService,\n    ratingService : InstructorRatingService,\n    problemService : FacilityProblemService)
+    +getDashboardSummary(instructorId : String) : DashboardSummary
+    +getClassPerformance(instructorId : String, from : LocalDate, to : LocalDate) : List<ClassPerformance>
+    +exportSchedule(instructor : Instructor, target : Path) : void
+    +exportRatingReport(instructor : Instructor, target : Path) : void
+    +exportPerformanceReport(instructor : Instructor, from : LocalDate,\n    to : LocalDate, target : Path) : void
+    -header(title : String, instructor : Instructor) : List<String>
+    -write(target : Path, lines : List<String>) : void
+  }
+}
+
+package "sdams.repository" as repo {
+  abstract class "FileRepository<T extends FileStorable>" as FileRepository <<abstract>> {
+    -filePath : Path
+    -idPrefix : String
+    -header : String
+    --
+    #FileRepository(fileName : String, idPrefix : String, header : String)
+    +findAll() : List<T>
+    +findById(id : String) : Optional<T>
+    +add(item : T) : void
+    +update(item : T) : void
+    +delete(id : String) : void
+    +saveAll(items : List<T>) : void
+    +nextId() : String
+    #{abstract} parseLine(fields : String[]) : T
+    -ensureFileExists() : void
+  }
+  class ClassSessionRepository {
+    +{static} HEADER : String
+    --
+    +ClassSessionRepository()
+    #parseLine(f : String[]) : ClassSession
+    +findByInstructor(instructorId : String) : List<ClassSession>
+    +findByDate(date : LocalDate) : List<ClassSession>
+  }
+  class FacilityProblemRepository {
+    +{static} HEADER : String
+    -{static} NEWEST_FIRST : Comparator<FacilityProblem>
+    --
+    +FacilityProblemRepository()
+    #parseLine(f : String[]) : FacilityProblem
+    +findByReporter(instructorId : String) : List<FacilityProblem>
+    +findOpenByLocation(classroom : int) : List<FacilityProblem>
+  }
+  class BookingRepository <<placeholder>> {
+    +{static} HEADER : String
+    --
+    +BookingRepository()
+    #parseLine(f : String[]) : Booking
+    +findByClass(classId : String) : List<Booking>
+  }
+  class PaymentRepository <<placeholder>> {
+    +{static} HEADER : String
+    --
+    +PaymentRepository()
+    #parseLine(f : String[]) : Payment
+  }
+  class RatingRepository <<placeholder>> {
+    +{static} HEADER : String
+    --
+    +RatingRepository()
+    #parseLine(f : String[]) : Rating
+    +findByInstructor(instructorId : String) : List<Rating>
+  }
+  class StaffRepository <<placeholder>> {
+    +{static} HEADER : String
+    --
+    +StaffRepository()
+    +saveAll(items : List<Staff>) : void
+    +findInstructor(instructorId : String) : Optional<Instructor>
+    #parseLine(f : String[]) : Staff
+  }
+  class StudentRepository <<placeholder>> {
+    +{static} HEADER : String
+    --
+    +StudentRepository()
+    +saveAll(items : List<Student>) : void
+    #parseLine(f : String[]) : Student
+  }
+}
+
+FileRepository <|-- ClassSessionRepository : <<bind>> T -> ClassSession
+FileRepository <|-- FacilityProblemRepository : <<bind>> T -> FacilityProblem
+FileRepository <|-- BookingRepository : <<bind>> T -> Booking
+FileRepository <|-- PaymentRepository : <<bind>> T -> Payment
+FileRepository <|-- RatingRepository : <<bind>> T -> Rating
+FileRepository <|-- StaffRepository : <<bind>> T -> Staff
+FileRepository <|-- StudentRepository : <<bind>> T -> Student
+
+ClassCancellationListener <|.. BookingService
+ClassScheduleService o--> "0..1" ClassCancellationListener : notifies >
+BookingService --> "1" BookingRepository
+BookingService --> "1" PaymentRepository
+
+ClassScheduleService --> "1" ClassSessionRepository
+ClassScheduleService --> "1" BookingRepository
+ClassScheduleService --> "1" StudentRepository
+ClassScheduleService --> "1" FacilityProblemRepository
+FacilityProblemService --> "1" FacilityProblemRepository
+InstructorRatingService --> "1" RatingRepository
+InstructorRatingService --> "1" ClassSessionRepository
+InstructorReportService --> "1" ClassScheduleService
+InstructorReportService --> "1" InstructorRatingService
+InstructorReportService --> "1" FacilityProblemService
+
+@enduml

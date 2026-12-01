@@ -1,0 +1,131 @@
+@startuml 05_Instructor_GUI_Components
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1F3A5F
+  ArrowColor #1F3A5F
+}
+skinparam class<<javax.swing>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<javax.swing.table>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+skinparam class<<java.lang>> {
+  BackgroundColor #EEEEEE
+  BorderColor #888888
+}
+hide empty members
+hide circle
+
+title SDAMS - Instructor Module\nClass Diagram 5 of 6: GUI Layer - Table Models, Renderer and Dialogs (sdams.gui.instructor)
+
+left to right direction
+class JDialog <<javax.swing>>
+class "AbstractTableModel" as AbstractTableModel <<javax.swing.table>>
+class "DefaultTableCellRenderer" as DefaultTableCellRenderer <<javax.swing.table>>
+
+package "sdams.gui.instructor" as gui {
+  class ClassSchedulePanel
+  class FacilityProblemPanel
+  class RatingPanel
+  class ClassPerformancePanel
+  abstract class "EntityTableModel<T>" as EntityTableModel <<abstract>> {
+    -columns : String[]
+    -columnTypes : Class<?>[]
+    -rows : List<T>
+    --
+    #EntityTableModel(columns : String[], columnTypes : Class<?>[])
+    #EntityTableModel(columns : String[])
+    +setRows(rows : List<T>) : void
+    +getRowAt(index : int) : T
+    +findRow(condition : Predicate<T>) : int
+    +getRowCount() : int
+    +getColumnCount() : int
+    +getColumnName(column : int) : String
+    +getColumnClass(column : int) : Class<?>
+    +getValueAt(row : int, column : int) : Object
+    +isCellEditable(row : int, column : int) : boolean
+    #{abstract} getColumnValue(item : T, column : int) : Object
+  }
+  class ClassSessionTableModel {
+    +{static} COLUMN_WIDTHS : int[]
+    --
+    +ClassSessionTableModel()
+    #getColumnValue(s : ClassSession, column : int) : Object
+  }
+  class FacilityProblemTableModel {
+    --
+    +FacilityProblemTableModel()
+    #getColumnValue(p : FacilityProblem, column : int) : Object
+  }
+  class RatingTableModel {
+    -classTitles : Map<String, String>
+    --
+    +RatingTableModel()
+    +setClassTitles(titles : Map<String, String>) : void
+    #getColumnValue(r : Rating, column : int) : Object
+  }
+  class ClassPerformanceTableModel {
+    --
+    +ClassPerformanceTableModel()
+    #getColumnValue(p : ClassPerformance, column : int) : Object
+  }
+  class StatusCellRenderer {
+    --
+    +getTableCellRendererComponent(table : JTable, value : Object,\n    isSelected : boolean, hasFocus : boolean, row : int, column : int) : Component
+    -{static} colourOf(value : Object) : Color
+    +StatusCellRenderer()
+  }
+  class RecurringSessionDialog {
+    -template : ClassSession
+    -spnWeeks : JSpinner
+    -lblPreview : JLabel
+    -weeks : int
+    --
+    +RecurringSessionDialog(owner : Window, template : ClassSession)
+    +showDialog() : int
+    -updatePreview() : void
+  }
+  class ClassRosterDialog {
+    -tblRoster : JTable
+    --
+    +ClassRosterDialog(owner : Window, session : ClassSession,\n    students : List<Student>)
+  }
+  class ProblemDetailDialog {
+    --
+    +ProblemDetailDialog(owner : Window, problem : FacilityProblem)
+    -{static} addRow(grid : JPanel, c : GridBagConstraints, row : int,\n    label : String, value : JComponent) : int
+    -{static} textBlock(text : String) : JComponent
+  }
+}
+
+AbstractTableModel <|-- EntityTableModel
+DefaultTableCellRenderer <|-- StatusCellRenderer
+JDialog <|-- RecurringSessionDialog
+JDialog <|-- ClassRosterDialog
+JDialog <|-- ProblemDetailDialog
+EntityTableModel <|-- ClassSessionTableModel : <<bind>> T -> ClassSession
+EntityTableModel <|-- FacilityProblemTableModel : <<bind>> T -> FacilityProblem
+EntityTableModel <|-- RatingTableModel : <<bind>> T -> Rating
+EntityTableModel <|-- ClassPerformanceTableModel : <<bind>> T -> ClassPerformance
+ClassSchedulePanel "1" *-- "1" ClassSessionTableModel
+FacilityProblemPanel "1" *-- "1" FacilityProblemTableModel
+RatingPanel "1" *-- "1" RatingTableModel
+ClassPerformancePanel "1" *-- "1" ClassPerformanceTableModel
+ClassSchedulePanel ..> RecurringSessionDialog : <<create>>
+ClassSchedulePanel ..> ClassRosterDialog : <<create>>
+FacilityProblemPanel ..> ProblemDetailDialog : <<create>>
+ClassSchedulePanel ..> StatusCellRenderer : <<use>>
+FacilityProblemPanel ..> StatusCellRenderer : <<use>>
+
+@enduml

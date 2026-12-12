@@ -1,12 +1,11 @@
 package sdams.gui.facilities;
 
+import gui.facilities.FacilitiesLauncherPage;
 import java.util.Arrays;
 import java.util.List;
 import sdams.core.MenuEntry;
 import sdams.core.Navigator;
 import sdams.core.RoleModule;
-import sdams.gui.common.DashboardPage;
-import sdams.gui.common.PlaceholderPage;
 
 /**
  * Facilities Officer module: PLACEHOLDER.
@@ -34,9 +33,6 @@ public class FacilitiesOfficerModule implements RoleModule {
     @Override
     public List<MenuEntry> getMenuEntries(Navigator navigator) {
         return Arrays.asList(
-                new MenuEntry("dashboard", "Dashboard", () -> DashboardPage.placeholder(NAME)),
-                new MenuEntry("equipment-inventory", "Equipment Inventory", () -> new PlaceholderPage("Equipment Inventory", NAME)),
-                new MenuEntry("facility-issues", "Facility Issues", () -> new PlaceholderPage("Facility Issues", NAME)),
-                new MenuEntry("stock-reports", "Stock Reports", () -> new PlaceholderPage("Stock Reports", NAME)));
+            new MenuEntry("facilities-system", "Facilities System", () -> new FacilitiesLauncherPage()));
     }
 }

@@ -33,10 +33,6 @@ public class ManagerModule implements RoleModule {
 
     @Override
     public List<MenuEntry> getMenuEntries(Navigator navigator) {
-        return Arrays.asList(
-                new MenuEntry("dashboard", "Dashboard", () -> DashboardPage.placeholder(NAME)),
-                new MenuEntry("administrators", "Administrators", () -> new PlaceholderPage("Administrators", NAME)),
-                new MenuEntry("staff-report", "Staff Report", () -> new PlaceholderPage("Staff Report", NAME)),
-                new MenuEntry("revenue-report", "Revenue Report", () -> new PlaceholderPage("Revenue Report", NAME)));
+        return Arrays.asList(new MenuEntry("manager-system", "Manager System", () -> new ManagerLaunchPage()));
     }
 }

@@ -25,6 +25,7 @@ public final class Constants {
     public static final String PAYMENT_FILE = "payment.txt";
     public static final String RATING_FILE = "rating.txt";
     public static final String PROBLEM_FILE = "problem.txt";
+    public static final String ATTENDANCE_FILE = "attendance.txt";
 
     private Constants() {
         // constants only

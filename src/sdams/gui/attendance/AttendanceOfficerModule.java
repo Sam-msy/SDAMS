@@ -2,41 +2,76 @@ package sdams.gui.attendance;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import sdams.core.MenuEntry;
 import sdams.core.Navigator;
 import sdams.core.RoleModule;
-import sdams.gui.common.DashboardPage;
-import sdams.gui.common.PlaceholderPage;
+import sdams.core.Session;
+import sdams.model.Staff;
+import sdams.model.User;
+import sdams.model.enums.Role;
+import sdams.repository.AttendanceRepository;
+import sdams.repository.BookingRepository;
+import sdams.repository.ClassSessionRepository;
+import sdams.repository.StudentRepository;
+import sdams.service.AttendanceReportService;
+import sdams.service.AttendanceService;
 
 /**
- * Attendance Officer module: PLACEHOLDER.
+ * The Attendance Officer's plug-in for the application shell: Dashboard, Manage Attendance, Attendance
+ * Records and Reports.
  *
- * OWNER: the teammate responsible for the Attendance Officer role. The framework owner created
- * this file once and will not edit it again.
+ * <p>The module only <em>reads</em> bookings, classes and students (through their getters) and is the only
+ * one that <em>writes</em> attendance.txt.
  *
- * TO BUILD YOUR MODULE
- *   1. Replace each placeholder entry below with an entry that builds one of YOUR
- *      screens, for example:
- *          new MenuEntry("book-classes", "Book Classes", () -> new BookClassesPage(navigator))
- *   2. Make every screen extend sdams.gui.common.BasePage, and take colours, fonts and
- *      spacing from sdams.gui.common.Theme (see docs/framework/README.md for the kit).
- *   3. Keep all your classes in this package (sdams.gui.attendance). Session.getUser() tells you
- *      who is logged in; the Instructor module (sdams.gui.instructor) is a complete example.
- *
- * The labels below are provisional (from the early design notes): confirm them against
- * the assignment brief. The first entry is the screen shown right after login. Entry
- * ids must be unique within this module.
+ * @author Attendance Officer module
  */
 public class AttendanceOfficerModule implements RoleModule {
 
-    private static final String NAME = "AttendanceOfficerModule";
+    /** Screen ids. The dashboard's button navigates by these ids. */
+    public static final String DASHBOARD = "dashboard";
+    public static final String MARK = "manage-attendance";
+    public static final String RECORDS = "attendance-records";
+    public static final String REPORTS = "reports";
 
+    private final transient Staff officer;
+
+    /** Used by the shell: the logged-in user is taken from the session. */
+    public AttendanceOfficerModule() {
+        this(currentOfficer());
+    }
+
+    /** @param officer the logged-in attendance officer */
+    public AttendanceOfficerModule(Staff officer) {
+        this.officer = Objects.requireNonNull(officer, "officer");
+    }
+
+    private static Staff currentOfficer() {
+        User user = Session.getUser();
+        if (user instanceof Staff && user.getRole() == Role.ATTENDANCE_OFFICER) {
+            return (Staff) user;
+        }
+        throw new IllegalStateException("The Attendance Officer module needs a logged-in attendance officer.");
+    }
+
+    /**
+     * Creates the repositories and services once and shares them with every screen.
+     *
+     * @param navigator opens another entry of this module (used by the dashboard button)
+     */
     @Override
     public List<MenuEntry> getMenuEntries(Navigator navigator) {
+        AttendanceRepository attendanceRepo = new AttendanceRepository();
+        BookingRepository bookingRepo = new BookingRepository();
+        ClassSessionRepository classRepo = new ClassSessionRepository();
+        StudentRepository studentRepo = new StudentRepository();
+        AttendanceService service = new AttendanceService(attendanceRepo, bookingRepo, classRepo, studentRepo);
+        AttendanceReportService reports = new AttendanceReportService(attendanceRepo, bookingRepo, classRepo, studentRepo);
+
         return Arrays.asList(
-                new MenuEntry("dashboard", "Dashboard", () -> DashboardPage.placeholder(NAME)),
-                new MenuEntry("manage-attendance", "Manage Attendance", () -> new PlaceholderPage("Manage Attendance", NAME)),
-                new MenuEntry("attendance-records", "Attendance Records", () -> new PlaceholderPage("Attendance Records", NAME)),
-                new MenuEntry("reports", "Reports", () -> new PlaceholderPage("Reports", NAME)));
+                new MenuEntry(DASHBOARD, "Dashboard", () -> new AttendanceDashboardPage(reports, classRepo, navigator)),
+                new MenuEntry(MARK, "Manage Attendance", () -> new MarkAttendancePage(service, officer)),
+                new MenuEntry(RECORDS, "Attendance Records", () -> new AttendanceRecordsPage(service, officer)),
+                new MenuEntry(REPORTS, "Reports", () -> new AttendanceReportPage(reports, officer)));
     }
 }

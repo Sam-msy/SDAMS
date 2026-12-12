@@ -1,4 +1,4 @@
-AttenndanceID|BookingID|StudentID|ClassID|Status|Date|MarkedBy|MarkedTime|Remark
+AttendanceID|BookingID|StudentID|ClassID|Status|Date|MarkedBy|MarkedTime|Remark
 AT001|BK002|S002|CL011|Present|07/03/2026|T021|21:05|null
 AT002|BK003|S003|CL016|Present|14/03/2026|T020|11:05|null
 AT003|BK005|S005|CL002|Absent|04/04/2026|T022|10:05|Sudden fever

@@ -1,8 +1,9 @@
 # SDAMS application shell and plug-in guide
 
 The window, login, dashboard layout, sidebar, top bar and shared UI kit, plus one module
-per role that plugs into them. The **Instructor** module is complete and runs inside the
-shell. The other five roles show placeholder screens until their owners build them.
+per role that plugs into them. The **Instructor**, **Admin** and **Attendance Officer** modules
+are complete and run inside the shell ([Attendance Officer guide](../attendance/README.md)). The other
+roles show placeholder screens until their owners build them.
 
 ![Login](login.png)
 ![Instructor dashboard](instructor-home.png)

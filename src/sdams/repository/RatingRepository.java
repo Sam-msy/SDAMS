@@ -7,11 +7,15 @@ import sdams.util.DataFormat;
 import sdams.util.DateUtil;
 
 /**
- * PLACEHOLDER of the Student module's repository for rating.txt. Replace at
- * integration; the Instructor module only reads ratings.
+ * Repository for managing instructor rating records stored in rating.txt.
  *
- * @author Su Simin (TP095292) - placeholder for the Student module
+ * Handles the conversion of rating records between text-file data
+ * and Rating objects, and provides retrieval by instructor ID.
+ *
+ * @author Su Simin (TP095292)
+ * @author Shin Thant Naing (TP095262)
  */
+
 public class RatingRepository extends FileRepository<Rating> {
 
     /** Column names written on the first line of rating.txt. */

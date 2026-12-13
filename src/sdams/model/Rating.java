@@ -6,14 +6,18 @@ import sdams.util.DataFormat;
 import sdams.util.DateUtil;
 
 /**
- * PLACEHOLDER of the Student module's rating class (one line of rating.txt).
- * The Instructor module only reads ratings. Replace with the Student module's
- * class at integration; the getters used here must keep their names.
- * <p>
- * File format: {@code RatingID|StudentID|InstructorID|ClassID|Rating|Comment|RatingDate}
+ * Represents an instructor rating submitted by a student.
  *
- * @author Su Simin (TP095292) - placeholder for the Student module
+ * Stores the student, instructor and class details,
+ * rating score, comment and rating date.
+ *
+ * File format:
+ * RatingID|StudentID|InstructorID|ClassID|Rating|Comment|RatingDate
+ *
+ * @author Shin Thant Naing (TP095262)
+ * @author Su Simin (TP095292) 
  */
+
 public class Rating implements FileStorable {
 
     private final String ratingId;

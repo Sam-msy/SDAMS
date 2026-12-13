@@ -7,13 +7,19 @@ import sdams.util.DataFormat;
 import sdams.util.DateUtil;
 
 /**
- * PLACEHOLDER of the Student module's payment class (one line of payment.txt),
- * used only to refund paid bookings when a class is cancelled. Replace with
- * the Student module's class at integration.
- * <p>
- * File format:
- * {@code PaymentID|StudentID|ClassID|BookingID|Amount|BillingDate|PaymentDate|Status|PaymentMethod}
+ * Represents a payment record for a student's class booking.
  *
+ * Stores payment details including student, class, booking,
+ * amount, billing date, payment date, status and payment method.
+ *
+ * Supports payment completion and refund operations.
+ *
+ * Payment records are stored in payment.txt.
+ *
+ * File format:
+ * PaymentID|StudentID|ClassID|BookingID|Amount|BillingDate|PaymentDate|Status|PaymentMethod
+ *
+ * @author Shin Thant Naing (TP095262)
  * @author Su Simin (TP095292) - placeholder for the Student module
  */
 public class Payment implements FileStorable {
@@ -24,7 +30,7 @@ public class Payment implements FileStorable {
     private final String bookingId;
     private final double amount;
     private final LocalDate billingDate;
-    private final LocalDate paymentDate;
+    private LocalDate paymentDate;
     private PaymentStatus status;
     private final String paymentMethod;
 
@@ -93,6 +99,23 @@ public class Payment implements FileStorable {
             return false;
         }
         status = PaymentStatus.REFUNDED;
+        return true;
+    }
+
+    /**
+    * Marks a pending payment as paid.
+    *
+    * @param date the date the payment is completed
+    * @return true if the payment was completed
+    */
+    public boolean completePayment(LocalDate date) {
+        if (status != PaymentStatus.PENDING) {
+            return false;
+        }
+
+        this.paymentDate = Objects.requireNonNull(date);
+        this.status = PaymentStatus.PAID;
+
         return true;
     }
 

@@ -7,12 +7,17 @@ import sdams.util.DataFormat;
 import sdams.util.DateUtil;
 
 /**
- * PLACEHOLDER of the Student/Admin module's repository for student.txt.
- * Replace at integration; the Instructor module only reads students to show
- * class rosters.
+ * Repository for managing student records stored in student.txt.
  *
- * @author Su Simin (TP095292) - placeholder for the Student module
+ * Handles the conversion of student records between text-file data
+ * and Student objects.
+ *
+ * Reuses the common file-storage operations provided by FileRepository.
+ *
+ * @author Su Simin (TP095292)
+ * @author Shin Thant Naing (TP095262)
  */
+
 public class StudentRepository extends FileRepository<Student> {
 
     /** Column names written on the first line of student.txt. */

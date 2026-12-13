@@ -8,11 +8,16 @@ import sdams.util.DataFormat;
 import sdams.util.DateUtil;
 
 /**
- * PLACEHOLDER of the Student module's repository for booking.txt. Replace at
- * integration; the Instructor module only calls findByClass(classId).
+ * Manages the storage and retrieval of student booking records.
  *
- * @author Su Simin (TP095292) - placeholder for the Student module
+ * It reads booking information from booking.txt, converts file records
+ * into Booking objects and provides a method to find bookings by Class ID.
+ *
+ * File format: BookingID|StudentID|ClassID|BookingDate|Status|PaymentID
+ *
+ * @author Shin Thant Naing(TP095262)
  */
+
 public class BookingRepository extends FileRepository<Booking> {
 
     /** Column names written on the first line of booking.txt. */
@@ -30,8 +35,10 @@ public class BookingRepository extends FileRepository<Booking> {
     }
 
     /**
-     * @param classId a class
-     * @return every booking of the class, active and cancelled
+     * Finds all bookings associated with the specified class.
+     *
+     * @param classId the ID of the class to search for
+     * @return a list of bookings for that class, including active and cancelled bookings
      */
     public List<Booking> findByClass(String classId) {
         return findAll().stream().filter(b -> b.getClassId().equals(classId)).toList();

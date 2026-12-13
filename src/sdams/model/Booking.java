@@ -1,3 +1,4 @@
+
 package sdams.model;
 
 import java.time.LocalDate;
@@ -7,28 +8,37 @@ import sdams.util.DataFormat;
 import sdams.util.DateUtil;
 
 /**
- * PLACEHOLDER of the Student module's booking class (one line of booking.txt).
- * Replace with the Student module's class at integration; the Instructor
- * module only calls getStudentId(), getClassId() and isActive().
- * <p>
- * File format: {@code BookingID|StudentID|ClassID|BookingDate|Status|PaymentID}
+ * Represents a student's class booking.
  *
- * @author Su Simin (TP095292) - placeholder for the Student module
+ * Stores the booking details, linked payment information and booking status.
+ * Supports cancellation, rescheduling and payment linking.
+ *
+ * File format:
+ * BookingID|StudentID|ClassID|BookingDate|Status|PaymentID
+ *
+ * @author Shin Thant Naing (TP095262)
  */
 public class Booking implements FileStorable {
 
     private final String bookingId;
     private final String studentId;
-    private final String classId;
+    private String classId;
     private final LocalDate bookingDate;
     private BookingStatus status;
-    private final String paymentId;
+    private String paymentId;
 
     /**
-     * @param paymentId the linked payment, or null if none
+     * Creates a booking with the specified details.
+     *
+     * @param bookingId unique booking ID
+     * @param studentId ID of the student making the booking
+     * @param classId ID of the booked class
+     * @param bookingDate date the booking was created
+     * @param status current booking status
+     * @param paymentId linked payment ID, or null if none
      */
-    public Booking(String bookingId, String studentId, String classId, LocalDate bookingDate,
-            BookingStatus status, String paymentId) {
+    public Booking(String bookingId, String studentId, String classId,
+            LocalDate bookingDate, BookingStatus status, String paymentId) {
         this.bookingId = Objects.requireNonNull(bookingId);
         this.studentId = Objects.requireNonNull(studentId);
         this.classId = Objects.requireNonNull(classId);
@@ -54,9 +64,22 @@ public class Booking implements FileStorable {
         return status;
     }
 
-    /** @return the linked payment ID, or null */
+    /**
+     * Returns the linked payment ID.
+     *
+     * @return payment ID, or null if no payment is linked
+     */
     public String getPaymentId() {
         return paymentId;
+    }
+
+    /**
+     * Links a payment to this booking.
+     *
+     * @param paymentId ID of the payment to link
+     */
+    public void setPaymentId(String paymentId) {
+        this.paymentId = paymentId;
     }
 
     /**
@@ -68,13 +91,32 @@ public class Booking implements FileStorable {
         return status != BookingStatus.CANCELLED;
     }
 
-    /** Marks the booking as cancelled. */
+    /**
+     * Marks this booking as cancelled.
+     */
     public void cancel() {
         status = BookingStatus.CANCELLED;
     }
 
+    /**
+     * Changes the class associated with this booking and updates its status.
+     *
+     * @param newClassId ID of the new class
+     */
+    public void reschedule(String newClassId) {
+        this.classId = Objects.requireNonNull(newClassId);
+        this.status = BookingStatus.RESCHEDULED;
+    }
+
     @Override
     public String toFileLine() {
-        return DataFormat.join(bookingId, studentId, classId, DateUtil.format(bookingDate), status, paymentId);
+        return DataFormat.join(
+                bookingId,
+                studentId,
+                classId,
+                DateUtil.format(bookingDate),
+                status,
+                paymentId
+        );
     }
 }

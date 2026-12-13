@@ -7,16 +7,21 @@ import sdams.util.DataFormat;
 import sdams.util.DateUtil;
 
 /**
- * PLACEHOLDER of the Student module's class (one line of student.txt), used
- * here only to show class rosters. Replace it with the Student module's real
- * class at integration; the Instructor module only calls getId(), getName(),
- * getContactNumber() and getEmergencyContact().
- * <p>
- * File format:
- * {@code StudentID|Name|Password|ContactNumber|EnrollmentDate|EmergencyContact|DOB|Gender}
+ * Represents a student in the Self Defence Academy Management System.
  *
- * @author Su Simin (TP095292) - placeholder for the Student module
+ * Extends User to inherit common user information and stores
+ * additional student details such as enrollment date,
+ * emergency contact and date of birth.
+ *
+ * Student records are stored in student.txt.
+ *
+ * File format:
+ * StudentID|Name|Password|ContactNumber|EnrollmentDate|EmergencyContact|DOB|Gender
+ *
+ * @author Su Simin (TP095292)
+ * @author Shin Thant Naing (TP095262)
  */
+
 public class Student extends User {
 
     private final LocalDate enrollmentDate;

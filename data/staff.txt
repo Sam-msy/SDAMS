@@ -24,3 +24,4 @@ T022|Irfan Hakim|Hakim@022|Attendance Officer|01112389076|M|Morning|04/11/2025|n
 T023|Chloe Yap|Yap@023|Attendance Officer|01223490187|F|Noon|10/01/2023|null|null
 T024|Suresh Pillai|Pillai@024|Attendance Officer|01334501298|M|Morning|28/05/2026|null|null
 T025|Zarina Osman|Osman@025|Attendance Officer|01445612309|F|Noon|06/03/2024|null|null
+M001|Test Manager|Test@001|Manager|01123456780|M|null|01/01/2026|null|null

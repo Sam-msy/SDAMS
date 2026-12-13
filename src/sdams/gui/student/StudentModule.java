@@ -2,41 +2,58 @@ package sdams.gui.student;
 
 import java.util.Arrays;
 import java.util.List;
+import javax.swing.JLabel;
 import sdams.core.MenuEntry;
 import sdams.core.Navigator;
 import sdams.core.RoleModule;
+import sdams.core.Session;
 import sdams.gui.common.DashboardPage;
-import sdams.gui.common.PlaceholderPage;
+import sdams.gui.common.Theme;
+import sdams.gui.common.Html;
+import sdams.model.Student;
 
 /**
- * Student module: PLACEHOLDER.
+ * Provides the main navigation and dashboard for student users.
  *
- * OWNER: the teammate responsible for the Student role. The framework owner created
- * this file once and will not edit it again.
+ * Allows students to access class bookings, payment management
+ * and instructor rating features.
  *
- * TO BUILD YOUR MODULE
- *   1. Replace each placeholder entry below with an entry that builds one of YOUR
- *      screens, for example:
- *          new MenuEntry("book-classes", "Book Classes", () -> new BookClassesPage(navigator))
- *   2. Make every screen extend sdams.gui.common.BasePage, and take colours, fonts and
- *      spacing from sdams.gui.common.Theme (see docs/framework/README.md for the kit).
- *   3. Keep all your classes in this package (sdams.gui.student). Session.getUser() tells you
- *      who is logged in; the Instructor module (sdams.gui.instructor) is a complete example.
- *
- * The labels below are provisional (from the early design notes): confirm them against
- * the assignment brief. The first entry is the screen shown right after login. Entry
- * ids must be unique within this module.
+ * @author Shin Thant Naing (TP095262)
  */
-public class StudentModule implements RoleModule {
 
-    private static final String NAME = "StudentModule";
+public class StudentModule implements RoleModule {
 
     @Override
     public List<MenuEntry> getMenuEntries(Navigator navigator) {
         return Arrays.asList(
-                new MenuEntry("dashboard", "Dashboard", () -> DashboardPage.placeholder(NAME)),
-                new MenuEntry("book-classes", "Book Classes", () -> new PlaceholderPage("Book Classes", NAME)),
-                new MenuEntry("payments", "Payments", () -> new PlaceholderPage("Payments", NAME)),
-                new MenuEntry("instructor-ratings", "Instructor Ratings", () -> new PlaceholderPage("Instructor Ratings", NAME)));
+                new MenuEntry("dashboard", "Dashboard", () -> createDashboard()),
+                new MenuEntry("book-classes", "Book Classes", () -> new BookClassesPage()), 
+                new MenuEntry("my-bookings", "My Bookings", () -> new MyBookingsPage()),
+                new MenuEntry("payments", "Payments", () -> new PaymentsPage()),
+                new MenuEntry("instructor-ratings", "Instructor Ratings", () -> new InstructorRatingsPage())
+        );
+    }
+
+    private DashboardPage createDashboard() {
+        DashboardPage page = new DashboardPage("Welcome");
+
+        Student student = (Student) Session.getUser();
+
+        page.addStatCard("Student Name", student.getName());
+        page.addStatCard("Student ID", student.getId());
+        page.addStatCard("Account Type", "Student");
+
+        JLabel message = new JLabel(Html.paragraph(
+                "Welcome to the Student Dashboard, " + student.getName()
+                + ". You can use the menu to book classes, manage payments and rate instructors.",
+                500
+        ));
+
+        message.setFont(Theme.FONT_BODY);
+        message.setForeground(Theme.TEXT_MUTED);
+
+        page.setMainContent(message);
+
+        return page;
     }
 }

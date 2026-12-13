@@ -7,12 +7,17 @@ import sdams.util.DataFormat;
 import sdams.util.DateUtil;
 
 /**
- * PLACEHOLDER of the Student module's repository for payment.txt, used only
- * by the placeholder BookingService to refund cancelled classes. Replace at
- * integration.
+ * Repository for managing student payment records stored in payment.txt.
  *
- * @author Su Simin (TP095292) - placeholder for the Student module
+ * Handles the conversion of payment records between text-file data
+ * and Payment objects.
+ *
+ * Reuses the common file-storage operations provided by FileRepository.
+ *
+ * @author Su Simin (TP095292)
+ * @author Shin Thant Naing (TP095262)
  */
+
 public class PaymentRepository extends FileRepository<Payment> {
 
     /** Column names written on the first line of payment.txt. */
